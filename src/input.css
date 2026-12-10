@@ -59,6 +59,8 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--accent-ink) var(--bg-2);
+    scrollbar-width: thin;
   }
 
   body {
@@ -80,6 +82,24 @@
   h1, h2, h3 {
     text-wrap: balance;
   }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-2);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--bg-2);
+  border-radius: 9999px;
+  background: var(--accent-ink);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg);
 }
 
 @layer components {

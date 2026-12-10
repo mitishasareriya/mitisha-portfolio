@@ -42,8 +42,5 @@ The form has no server. It checks the fields, then opens the visitor's email app
 ## SEO
 - Page title, description, Open Graph and Twitter tags, and `ProfilePage` / `Person` structured data are in the `<head>` of `index.html`.
 - `robots.txt` allows all crawlers.
-- Once the site has its own address (for example `https://mitisha.dev`):
-  1. add `<link rel="canonical" href="https://YOUR-DOMAIN/">` and `<meta property="og:url" content="https://YOUR-DOMAIN/">` to the `<head>`;
-  2. change `og:image` and `twitter:image` to the full address, `https://YOUR-DOMAIN/assets/img/og-image.jpg` (LinkedIn and WhatsApp previews need a full address);
-  3. add a `sitemap.xml` with that address and a `Sitemap:` line in `robots.txt`;
-  4. submit the site in Google Search Console.
+- Canonical, Open Graph and Twitter preview URLs use `https://mitisha-portfolio.vercel.app/`; update them in `index.html` if the deployed domain changes.
+- Add a `sitemap.xml` with the deployed address and a `Sitemap:` line in `robots.txt`, then submit the site in Google Search Console.
