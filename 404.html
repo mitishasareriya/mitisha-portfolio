@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Mitisha Sareriya</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#08080b">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) { /* storage blocked: default theme applies */ }
+      if (saved !== 'light') document.documentElement.classList.add('dark');
+    })();
+  </script>
+</head>
+<body class="relative grid min-h-dvh place-items-center overflow-hidden px-5">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="orb left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 bg-glow/25" aria-hidden="true"></div>
+  <main class="relative text-center">
+    <p class="kicker justify-center"><span class="kicker-num">Error</span>Page not found</p>
+    <h1 class="display mt-6 text-[clamp(6rem,24vw,16rem)]">4<span class="serif-i text-accent-ink">0</span>4</h1>
+    <p class="mt-4 text-muted">The link may be old or mistyped.</p>
+    <a href="index.html" class="btn btn-accent mt-10">Back to the portfolio</a>
+  </main>
+</body>
+</html>
