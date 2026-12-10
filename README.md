@@ -1,3 +1,6 @@
+# mitisha-portfolio
+mitisha-portfolio
+
 # Mitisha Sareriya: Portfolio
 
 A static portfolio built with HTML, Tailwind CSS v4 and plain JavaScript.
