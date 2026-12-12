@@ -56,6 +56,43 @@
     });
   }
 
+  function initPortfolioAccordion() {
+    var accordions = document.querySelectorAll('#enterprise-portfolio .portfolio-accordion');
+    if (!accordions.length) return;
+
+    function closeOthers(current) {
+      accordions.forEach(function (accordion) {
+        if (accordion !== current) accordion.removeAttribute('open');
+      });
+    }
+
+    accordions.forEach(function (accordion) {
+      accordion.addEventListener('toggle', function () {
+        if (accordion.open) closeOthers(accordion);
+      });
+    });
+
+    var initialTarget = document.getElementById(window.location.hash.slice(1));
+    if (initialTarget && initialTarget.classList.contains('portfolio-accordion')) {
+      closeOthers(initialTarget);
+      initialTarget.setAttribute('open', '');
+    }
+
+    document.querySelectorAll('#enterprise-portfolio a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var id = link.getAttribute('href').slice(1);
+        var target = document.getElementById(id);
+        if (!target || !target.classList.contains('portfolio-accordion')) return;
+        event.preventDefault();
+        closeOthers(target);
+        target.setAttribute('open', '');
+        window.requestAnimationFrame(function () {
+          target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        });
+      });
+    });
+  }
+
   function initTheme() {
     var toggle = document.getElementById('theme-toggle');
     if (!toggle) return;
@@ -426,6 +463,7 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   initLoader();
   initProjectFilters();
+  initPortfolioAccordion();
   initTheme();
   initMenu();
   initHeader();
